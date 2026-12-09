@@ -54,7 +54,7 @@ class Solution {
     }
 }
 
-Brute Force - 2:
+Brute Force - 2: (using sorting)
 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
@@ -71,3 +71,14 @@ return false;
 
 Optimal Approach:
 
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Set<Integer> hashset=new HashSet<>();
+        for(int i=0;i<nums.length;i++){
+            if(!hashset.add(nums[i])){
+                return true;
+            }
+        }
+        return false;
+    }
+}
