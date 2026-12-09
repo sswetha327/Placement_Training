@@ -82,3 +82,69 @@ class Solution {
         return false;
     }
 }
+
+
+3. Rotate Array
+
+Brute Force: (Will give timeexceeded array)
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        for(int i=0;i<k;i++){
+            int l=nums[n-1];
+        for(int j=n-1;j>0;j--){
+            nums[j]=nums[j-1];
+        }
+        nums[0]=l;
+        }
+    }
+}
+
+Optimal Approach:
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        reverse(nums,0,n-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,n-1);
+    }
+    private void reverse(int []nums, int i, int j){
+        while(i<j){
+        int temp=nums[i];
+        nums[i]=nums[j];
+        nums[j]=temp;
+        i++;
+        j--;
+    }
+}}
+
+
+4. Product of barray except itself
+
+Brute Forec:
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int []answer=new int[nums.length];
+        for(int i=0;i<nums.length;i++){
+            int t=1;
+            for(int j=0;j<nums.length;j++){
+                if(i!=j){
+                    t*=nums[j];
+                }
+                answer[i]=t;
+            }
+            
+        }return answer;
+    }
+}
+
+Betterv Aproach:
+we can do the division method but if 0 comes the logic will not satisfy the output
+
+Oprimal Approach: (Using prefix and suffix)-- then multipying them -- will give the answer
+
