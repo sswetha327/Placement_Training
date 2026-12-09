@@ -172,3 +172,62 @@ class Solution {
 
 }
 
+
+5. Sort colors
+
+Brute force:
+
+class Solution {
+    public void sortColors(int[] nums) {
+        int n=nums.length;
+        int c1=0;
+        int c2=0;
+        int c0=0;
+        for(int i=0;i<n;i++){
+            if(nums[i]==0){c0++;}
+            else if(nums[i]==1){c1++;}
+            else{c2++;}
+        }
+        for (int i=0;i<n;i++){
+            if(i<c0){nums[i]=0;}
+            else if(i<c0+c1){
+                nums[i]=1;
+            }
+            else{
+                nums[i]=2;
+            }
+        }
+    }}
+
+Optimal Apporach:
+(using 3-pointers)
+
+cclass Solution {
+    public void sortColors(int[] nums) {
+        int n=nums.length;
+        int s=0;
+        int m=0;
+        int e=n-1;
+        while(m<=e){
+            if (nums[m]==0){
+                swap(nums,s,m);
+                s++;
+                m++;
+            }
+            else if(nums[m]==1){
+                m++;           }
+        
+        else{
+            swap(nums,m,e);
+            e--;
+        }
+    }
+
+}
+private void swap(int []nums, int a, int b){
+int t=nums[a];
+nums[a]=nums[b];
+nums[b]=t;
+}
+}
+    
