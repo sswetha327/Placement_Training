@@ -1,1 +1,74 @@
+1. Maximum Subarray
 
+Optimal Approach:
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int n=nums.length;
+        int sum=0;
+        int maxsum=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            sum=sum+nums[i];
+            if(sum>maxsum){
+                maxsum=sum;}
+            if(sum<0){
+                sum=0;
+            }
+        }
+        return maxsum;
+    }
+}
+
+
+2. Majority Element (169)
+
+Brute Fortce method:
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n=nums.length;
+        int []a=new int[n];
+        for(int i=0;i<n;i++){
+            int index;
+            int c=0;
+            for(int j=0;j<n;j++){
+                if (nums[i]==nums[j])
+                c++;
+
+            }
+            a[i]=c;
+        }
+        int max=0;
+        for(int i=0;i<n;i++){
+            if(a[i]>max){
+                max=i;
+            }
+           
+        }
+         return nums[max];
+    }
+}
+
+Optimal Approach:
+(Using Moore boyer voting algorith)
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n=nums.length;
+        int c=0;
+        int v=0;
+        for(int i=0;i<n;i++){
+            if (v==0){
+                c=nums[i];
+                v=1;
+            }
+            else if(c==nums[i]){
+                v++;
+            }
+            else{
+                v--;
+            }
+        }
+        return c;
+    }
+}
