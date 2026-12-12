@@ -1,0 +1,133 @@
+1. Remove Nth node from End of LL 
+(Leetcode 19)
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+
+        if(head == null || head.next == null){
+            return null;
+        }
+
+        ListNode dummy = new ListNode(-1);
+        dummy.next = head;
+        ListNode ptr1 = dummy;
+        ListNode ptr2 = dummy;
+
+        for(int i = 0; i < n; i++) {
+            ptr2 = ptr2.next;
+        }
+        while(ptr2.next != null){
+            ptr1 = ptr1.next;
+            ptr2 = ptr2.next;
+        }
+        ptr1.next = ptr1.next.next;
+        return dummy.next;
+    }
+}
+
+2. Merge two sorted linkedlist
+(qn-21)
+
+Brute Force:
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode combined = concatenate(list1, list2);
+        if (combined == null) return null;
+        List<Integer> values = new ArrayList<>();
+        ListNode current = combined;
+        while (current != null) {
+            values.add(current.val);
+            current = current.next;
+        }
+        Collections.sort(values);
+        ListNode dummy = new ListNode(-1);
+        ListNode tail = dummy;
+        for (int val : values) {
+            tail.next = new ListNode(val);
+            tail = tail.next;
+        }
+
+        return dummy.next;
+    }
+
+    public static ListNode concatenate(ListNode head1, ListNode head2) {
+        if (head1 == null) return head2;
+        if (head2 == null) return head1;
+
+        ListNode current = head1;
+        while (current.next != null) {
+            current = current.next;
+        }
+        current.next = head2;
+        return head1;
+    }
+}
+
+Optimal Approach:
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode tempList = new ListNode(-1);
+        ListNode curr = tempList;
+
+        while(list1 != null && list2 != null) {
+            if(list1.val < list2.val) {
+                curr.next = list1;
+                list1 = list1.next;
+            } else {
+                curr.next = list2;
+                list2 = list2.next;
+            }
+            curr = curr.next;
+        }
+        if(list1 != null){
+            curr.next = list1;
+            list1 = list1.next;
+        }
+        if(list2 != null){
+            curr.next = list2;
+            list2 = list2.next;
+        }
+        return tempList.next;
+    }
+}
+
+
+3. Reverse a Linked List II
+(Question - 92)
+
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy= new ListNode(0);
+        dummy.next=head;
+        ListNode leftPrev =dummy;
+        ListNode curr=head;
+        for(int i=0;i<left-1;i++){
+            curr=curr.next;
+            leftPrev =leftPrev.next;
+        }
+        ListNode subListHead =curr;
+        ListNode prev=null;
+        for(int i=0;i<right-left+1;i++){
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        leftPrev.next=prev;
+        subListHead.next=curr;
+        return dummy.next;
+    }
+}
