@@ -218,3 +218,57 @@ class Solution {
     }
 }
 
+
+7. Remove all Adjacent Dupliucate from string
+(Qn-1047)
+
+class Solution {
+    public String removeDuplicates(String s) {
+        Stack<Character> st = new Stack<>();
+        for (char c : s.toCharArray()) {
+            if (!st.isEmpty() && st.peek() == c) {
+                st.pop();
+            } else {
+                st.push(c);
+            }
+        }
+        StringBuilder res = new StringBuilder();
+        while (!st.isEmpty()) {
+            res.append(st.pop());
+        }
+        return res.reverse().toString();
+    }
+}
+
+
+8. Asteroid Collision
+(Qn-735)
+
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        int n = asteroids.length;
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i < n; i++) {
+            if (asteroids[i] > 0 || st.isEmpty()) {
+                st.push(asteroids[i]);
+            } else {
+                while (!st.isEmpty() && st.peek() > 0 && st.peek() < Math.abs(asteroids[i])) {
+                    st.pop();
+                }
+                if (!st.isEmpty() && st.peek() == Math.abs(asteroids[i])) {
+                    st.pop();
+                } else {
+                    if (st.isEmpty() || st.peek() < 0) {
+                        st.push(asteroids[i]);
+                    }
+                }
+            }
+        }
+        int[] result = new int[st.size()];
+        for (int i = st.size() - 1; i >= 0; i--) {
+            result[i] = st.pop();
+        }
+        return result;
+    }
+}
